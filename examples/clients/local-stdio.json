@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "frameprobe": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@apify/actors-mcp-server@latest",
+        "--tools",
+        "frameprobe/video-scene-splitter,frameprobe/audio-video-transcriber,frameprobe/subtitle-generator,frameprobe/social-video-to-ai,frameprobe/video-to-gif-thumbnails,frameprobe/audio-extractor,frameprobe/video-converter,frameprobe/reel-teardown,frameprobe/ad-teardown,frameprobe/ai-visibility,frameprobe/instagram-audit,frameprobe/shopify-catalog,frameprobe/flight-fare-history-api"
+      ],
+      "env": {
+        "APIFY_TOKEN": "<APIFY_TOKEN>"
+      }
+    }
+  }
+}

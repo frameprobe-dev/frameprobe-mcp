@@ -1,0 +1,9 @@
+{
+  "name": "frameprobe-examples",
+  "private": true,
+  "type": "module",
+  "description": "Minimal examples calling FrameProbe Actors on Apify",
+  "dependencies": {
+    "apify-client": "^3.0.0"
+  }
+}
