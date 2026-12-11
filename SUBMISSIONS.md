@@ -1,10 +1,26 @@
-# Directory submissions: Smithery, Glama, mcp.so
+# Directory submissions: official MCP Registry, Smithery, Glama, mcp.so
 
 Read on 2026-12-07. Each directory's pages were fetched that day; what they said, what they did not
-say, and where they disagree is written next to each field. `<GITHUB_USER>` is the account that will
-own the public repo. Replace it everywhere before submitting.
+say, and where they disagree is written next to each field. The repo is public under the GitHub
+organization `frameprobe-dev` (filled in 2026-12-10).
 
-**Read this first.** All three listings point at the same server: Apify's hosted MCP server at
+## 0. Official MCP Registry (registry.modelcontextprotocol.io), added 2026-12-10
+
+Free. The record is `server.json` in this repo, name `io.github.frameprobe-dev/frameprobe-mcp`,
+one `streamable-http` remote pointing at the Server URL below. Glama says it imports Registry
+entries hourly, so this one listing can feed others.
+
+**The catch, from the registry's authentication docs read 2026-12-10:** `frameprobe-dev` is a GitHub
+organization, and *"`mcp-publisher login github` cannot currently publish to an organization
+namespace."* The browser sign-in only grants the personal `io.github.<username>/*` namespace. The
+org namespace needs the Owner role on the org plus a token login:
+`mcp-publisher login github --token <TOKEN>`, with a fine-grained token whose resource owner is
+`frameprobe-dev` and whose only permission is *Organization permissions > Members > Read-only*
+(no repository access needed). A classic token with `read:org` also works.
+The registry verifies that the publisher owns the name, not the URL, so listing a preset of Apify's
+endpoint is allowed by its rules.
+
+**Read this first.** All four listings point at the same server: Apify's hosted MCP server at
 `https://mcp.apify.com`, with FrameProbe's 13 Actors chosen through the `tools` parameter. We do not
 run a server of our own. Apify's general server may already be listed on these directories under
 Apify's name. Our listing is a preset of it, so every description below says that plainly, and never
@@ -16,7 +32,7 @@ implies we operate the endpoint.
 |---|---|
 | Name | `FrameProbe` |
 | Display name | `FrameProbe: video, audio and AI visibility tools` |
-| Repository URL | `https://github.com/<GITHUB_USER>/frameprobe-mcp` |
+| Repository URL | `https://github.com/frameprobe-dev/frameprobe-mcp` |
 | Server URL (remote, streamable HTTP) | `https://mcp.apify.com?tools=frameprobe/video-scene-splitter,frameprobe/audio-video-transcriber,frameprobe/subtitle-generator,frameprobe/social-video-to-ai,frameprobe/video-to-gif-thumbnails,frameprobe/audio-extractor,frameprobe/video-converter,frameprobe/reel-teardown,frameprobe/ad-teardown,frameprobe/ai-visibility,frameprobe/instagram-audit,frameprobe/shopify-catalog,frameprobe/flight-fare-history-api` |
 | Auth | OAuth sign-in to Apify on first connection, or `Authorization: Bearer <APIFY_TOKEN>` |
 | Homepage | `https://apify.com/frameprobe` |
@@ -65,7 +81,7 @@ Server, **Remote Server** (`/submit?type=remote-server`), MCP Client and AI Prod
 | Field the page showed | Fill with |
 |---|---|
 | Type tab | **Remote Server** |
-| Repository URL (marked required on the MCP Server tab) | `https://github.com/<GITHUB_USER>/frameprobe-mcp` |
+| Repository URL (marked required on the MCP Server tab) | `https://github.com/frameprobe-dev/frameprobe-mcp` |
 | Name | `FrameProbe` |
 
 **What the fetch could not show.** The form loads its other fields in the browser, so the Remote
@@ -144,7 +160,10 @@ and URI). That is not a public listing and is not worth doing for discovery.
 
 ## Order
 
-1. Push this repo to `https://github.com/<GITHUB_USER>/frameprobe-mcp` (public).
-2. mcp.so: the only directory with a confirmed self-serve form for remote servers.
-3. Glama: Add Connector; stop and email support if ownership blocks it.
-4. Smithery: email only.
+1. Push this repo to `https://github.com/frameprobe-dev/frameprobe-mcp` (public). Done 2026-12-07.
+   Push again after `server.json` is committed.
+2. Official MCP Registry: `mcp-publisher publish` with the token login in section 0.
+3. mcp.so: the only directory with a confirmed self-serve form for remote servers.
+4. Glama: Add Connector; stop and email support if ownership blocks it. Check first whether it
+   already imported the Registry entry.
+5. Smithery: email only.
